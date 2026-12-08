@@ -52,6 +52,12 @@ See the [Tools reference](/connect/tools) for arguments and return values.
 
 A wallet is either an EVM wallet, covering every EVM chain above, or a Sui wallet. DeFi positions are also reported on other chains the Sentio portfolio API covers, such as Polygon.
 
+## Pricing and limits
+
+Sentio Connect is free. Each account can make up to **50 tool calls per rolling 10-minute window**, across all of its connected assistants. A call over the limit returns an error that says how long to wait, and doesn't count against the window. Calls that fail on Sentio's side don't count either.
+
+Paid plans with higher limits are planned. The **Plan** page of the [dashboard](/connect/dashboard) shows your current plan and usage.
+
 ## Next steps
 
 <Cards>
