@@ -15,12 +15,12 @@ Arguments marked `?` are optional.
 
 | Argument | Format |
 | --- | --- |
-| `address` | EVM: a `0x` address (40 hex chars) or an ENS name such as `vitalik.eth`. Sui: a `0x` address (64 hex chars). |
-| `chain` | `1` (Ethereum), `10` (Optimism), `56` (BNB Chain), `143` (Monad), `8453` (Base), `42161` (Arbitrum), `43114` (Avalanche) or `sui_mainnet`. |
-| `token` | EVM: the token contract address (omit for the chain's native coin). Sui: the coin type, such as `0x2::sui::SUI` — always required on Sui. |
+| `address` | EVM: a `0x` address (40 hex chars) or an ENS name such as `vitalik.eth`. Sui: a `0x` address (64 hex chars). Solana: a base58 address (case-sensitive). |
+| `chain` | `1` (Ethereum), `10` (Optimism), `56` (BNB Chain), `143` (Monad), `8453` (Base), `42161` (Arbitrum), `43114` (Avalanche), `sui_mainnet` or `sol_mainnet`. |
+| `token` | EVM: the token contract address (omit for the chain's native coin). Sui: the coin type, such as `0x2::sui::SUI` — always required on Sui. Solana: the token's mint address (omit for SOL, which has none). |
 | `range` | `24h` or `7d`. Defaults to `24h`. |
 
-A tracked wallet is an **address**, not an (address, chain) pair: an EVM address covers every supported EVM chain, and a Sui address covers Sui. Newly supported chains are picked up automatically.
+A tracked wallet is an **address**, not an (address, chain) pair: an EVM address covers every supported EVM chain, a Sui address covers Sui, and a Solana address covers Solana. Newly supported chains are picked up automatically.
 
 ## Wallet & balances
 
@@ -33,11 +33,11 @@ Native coin and token balances, each valued in USD.
 | Call with | Returns |
 | --- | --- |
 | `address` + `chain` | That wallet on that chain |
-| `address` + a list of chains | That wallet on several chains in one call (EVM chains together, or `sui_mainnet` alone) |
-| `address` only | That wallet on every chain of its kind (every EVM chain, or Sui) |
+| `address` + a list of chains | That wallet on several chains in one call (EVM chains together, or `sui_mainnet` or `sol_mainnet` alone) |
+| `address` only | That wallet on every chain of its kind (every EVM chain, Sui, or Solana) |
 | No arguments | Every tracked wallet, listing only the chains each one holds tokens on |
 
-Each token row includes `symbol`, `address`, `decimals`, `amount`, `price` and `value`. Balances only — DeFi positions are in [`get_defi_positions`](#get_defi_positions) and [`get_portfolio_value`](#get_portfolio_value).
+Each token row includes `symbol`, `address`, `decimals`, `amount`, `price` and `value`. On Solana, `address` is the token's mint address (SOL itself has none). Balances only — DeFi positions are in [`get_defi_positions`](#get_defi_positions) and [`get_portfolio_value`](#get_portfolio_value).
 
 ### `get_token_balance_history`
 
@@ -47,6 +47,7 @@ How the USD value of one wallet token changed over the last 24 hours or 7 days.
 
 - **Arguments:** `address`, `chain`, `symbol`, `token` (see above), `range` — identify the holding from a `get_wallet_balances` row
 - **Returns:** `points`, each with `timestamp` and `valueUsd`, valued at the price **at that instant**
+- Not yet available for Solana wallets.
 - Ordinary tokens come back as hourly points from stored history and return quickly; `amount` and `priceUsd` are not reported for them.
 - A chain's native coin and its wrapped twin (ETH, WETH, …) are read by replaying the portfolio at each point on a coarser grid (every 2 hours for `24h`, every 12 hours for `7d`), with `amount` and `priceUsd` reported. This takes tens of seconds.
 
@@ -80,7 +81,7 @@ The wallets you track, each with the chains it covers (`chains`). Takes no argum
 
 Start tracking a wallet from the conversation.
 
-- **Arguments:** `address` — a `0x` EVM address, a `.eth` name, or a Sui address. No chain is needed: the wallet covers every supported chain of its kind, listed in the result's `chains`.
+- **Arguments:** `address` — a `0x` EVM address, a `.eth` name, a Sui address, or a Solana address. No `chain` argument: the wallet covers every supported chain of its kind, listed in the result's `chains`.
 - ENS names are resolved before saving; the result includes `ensName`.
 - Idempotent: adding a wallet you already track returns the existing entry, flagged `alreadyTracked`.
 
@@ -90,7 +91,7 @@ Start tracking a wallet from the conversation.
 
 Stop tracking a wallet from the conversation, on every chain it covers.
 
-- **Arguments:** `address` — a `0x` address, a `.eth` name, or a Sui address.
+- **Arguments:** `address` — a `0x` address, a `.eth` name, a Sui address, or a Solana address. No `chain` argument.
 - Returns the removed entry, or a "not tracked" error when the address isn't tracked.
 - The tool is marked destructive, so assistants typically ask you to confirm before running it.
 
@@ -104,6 +105,7 @@ USD spot price for a token.
 
 - **By symbol:** `symbol`, for example `ETH` or `SUI`
 - **By token:** `address` + `chain` — a contract address on EVM chains, or a coin type such as `0x2::sui::SUI` on Sui
+- **Solana tokens:** by symbol only, for example `SOL`
 
 ### `get_token_history_price`
 
@@ -111,7 +113,7 @@ USD spot price for a token.
 
 Historical USD prices for one token at the instants you ask for. No wallet or tracked holding is required.
 
-- **Arguments:** `symbol` alone, **or** `address` + `chain` (as in `get_token_price`); `timestamps` — 1 to 100 ISO 8601 date-times with `Z` or a timezone offset, none in the future
+- **Arguments:** `symbol` alone, **or** `address` + `chain` (as in `get_token_price`; Solana tokens by symbol only); `timestamps` — 1 to 100 ISO 8601 date-times with `Z` or a timezone offset, none in the future
 - **Returns:** `prices`, each with `price`, `timestamp` and an optional `source`. The timestamp is the actual sample time, which can differ from the instant requested.
 - Instants without a sample are left out; an empty list means no historical price was found, never a price of zero.
 
@@ -125,6 +127,7 @@ Lending, staking, liquidity and reward positions across every chain the Sentio p
 
 - **Arguments:** optional `address`. Omit it to get every tracked wallet in one call.
 - **Returns:** per-protocol totals (asset, debt and reward value) and individual positions, each with `protocolId`, `protocolName`, `chain`, `label`, `valueUsd` and its asset / debt / reward components.
+- On Solana: liquid staking tokens (JitoSOL, BNSOL, JupSOL, Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits, Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
 
 ### `get_defi_position_history`
 
@@ -134,6 +137,7 @@ How the size of one DeFi position changed over the last 24 hours or 7 days, valu
 
 - **Arguments:** `address`, `chain`, `protocol` (the position's `protocolId`), `label`, optional `group` (the position's id — labels can repeat within a protocol, such as one "Lending" row per market), `range`
 - One portfolio scan per point (every 2 hours for `24h`, every 12 hours for `7d`), so it takes tens of seconds and runs for one position at a time.
+- Not yet available for Solana wallets.
 
 ## Blockchain RPC
 
@@ -143,7 +147,7 @@ How the size of one DeFi position changed over the last 24 hours or 7 days, valu
 
 Runs one read-only JSON-RPC method against a chain node through Sentio's RPC service, for on-chain data the other tools don't cover: contract storage or code, an `eth_call` to a view function, a transaction or receipt, a block, event logs.
 
-- **Arguments:** `chain` — an EVM chain id from the list above (Sui is not supported); `method` — the node's method name; `params` — its positional parameter array, exactly as the node expects (hex quantities, `0x` addresses)
+- **Arguments:** `chain` — an EVM chain id from the list above (Sui and Solana are not supported); `method` — the node's method name; `params` — its positional parameter array, exactly as the node expects (hex quantities, `0x` addresses)
 - **Returns:** `{ chain, method, result }`, with values raw (hex, not scaled by token decimals)
 - **Methods:** standard Ethereum JSON-RPC read methods (`eth_call`, `eth_getLogs`, `eth_getTransactionReceipt`, …). See the [Ethereum JSON-RPC API reference](https://ethereum.org/developers/docs/apis/json-rpc/) for each method's parameters and results.
 

@@ -13,7 +13,7 @@ The Sentio Connect web app at [connect.sentio.xyz](https://connect.sentio.xyz) i
 
 Lists every wallet you track, with the chains it covers and its current USD value.
 
-- **Add a wallet** — click **Add wallet**, enter a `0x…` address, an ENS name (`name.eth`) or a Sui address. The wallet covers every supported chain of its kind — every EVM chain for an EVM address, Sui for a Sui address — and the modal shows which.
+- **Add a wallet** — click **Add wallet**, enter a `0x…` address, an ENS name (`name.eth`), a Sui address or a Solana address. The wallet covers every supported chain of its kind — every EVM chain for an EVM address, Sui for a Sui address, Solana for a Solana address — and the modal shows which.
 - **Remove a wallet** — click the **×** on its chip.
 
 Your assistant can do the same from a conversation with `add_wallet_address` and `remove_wallet_address`; changes show up here immediately.
@@ -28,7 +28,7 @@ Your assistant can do the same from a conversation with `add_wallet_address` and
 
 ### Token balances and DeFi positions
 
-**Token balances** lists each token you hold with its amount and USD value. **DeFi positions** lists lending, staking, liquidity and reward positions by protocol (for example Aave v3, Uniswap V4, Cetus, Suilend, NAVI).
+**Token balances** lists each token you hold with its amount and USD value. **DeFi positions** lists lending, staking, liquidity and reward positions by protocol (for example Aave v3, Uniswap V4, Cetus, Suilend, NAVI, Jito, Kamino).
 
 Wallet holdings and DeFi positions never overlap, so nothing is counted twice. Select **Hide < $1** to hide dust.
 
@@ -38,7 +38,7 @@ Click the chart icon on any row to open its **holding history**: the value over 
 - DeFi position history shows position size at today's prices, so it reflects deposits, withdrawals, accrued interest and rewards — not price moves.
 
 <Callout type="info">
-  History is collected for tracked wallets only. After you add a wallet, collection starts within the hour.
+  History is collected for tracked wallets only. After you add a wallet, collection starts within the hour. Holding history is not yet available for Solana wallets.
 </Callout>
 
 ### Data your assistant can read
