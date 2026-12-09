@@ -3,6 +3,7 @@
   "root": true,
   "pagesIndex": "index",
   "pages": [
+    "2026-12-sentio-connect-solana",
     "sentio-sdk-40-released",
     "2025-11-timeseries-refactor",
     "sentio-sdk-30-released",

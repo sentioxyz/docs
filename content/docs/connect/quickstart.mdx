@@ -17,7 +17,7 @@ Open [connect.sentio.xyz](https://connect.sentio.xyz) and sign in. No API key is
 
 ### Add a wallet
 
-On **Home**, click **Add wallet**. Enter an EVM address (`0x…`), an ENS name (`name.eth`) or a Sui address, and click **Add wallet**. It is tracked on every supported chain of its kind.
+On **Home**, click **Add wallet**. Enter an EVM address (`0x…`), an ENS name (`name.eth`), a Sui address or a Solana address, and click **Add wallet**. It is tracked on every supported chain of its kind.
 
 ![Add wallet dialog](/assets/connect/add-wallet.jpg)
 
@@ -60,6 +60,7 @@ The assistant calls `get_portfolio_value` and `get_wallet_balances` and answers 
 | "What was ETH worth on January 1st?" | `get_token_history_price` |
 | "Open my portfolio." | `open_portfolio` — Claude shows it in the side panel |
 | "Show my Aave and Uniswap positions." | `get_defi_positions` |
+| "What are my Kamino and Orca positions on Solana?" | `get_defi_positions` |
 | "How did my WETH change over the past week?" | `get_token_balance_history` with `range: 7d` |
 | "Track `0x…`." | `add_wallet_address` — covers every EVM chain (needs write access) |
 | "Stop tracking my Sui wallet." | `remove_wallet_address` — most assistants ask you to confirm first |

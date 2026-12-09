@@ -6,7 +6,7 @@ description: "Give your AI assistant live access to your wallets, balances and D
 Sentio Connect is a hosted [MCP](https://modelcontextprotocol.io/) server that lets AI assistants such as **Claude**, **ChatGPT**, **OpenAI Codex** and **Grok** read on-chain portfolio data through Sentio. Connect it once, and you can ask your assistant things like:
 
 - "What's in my wallets right now, and what is it all worth?"
-- "Show my DeFi positions across Ethereum and Sui."
+- "Show my DeFi positions across Ethereum, Sui and Solana."
 - "How did my ETH balance change over the last 7 days?"
 - "What's the price of WAL?"
 - "Start tracking `vitalik.eth`."
@@ -49,8 +49,15 @@ See the [Tools reference](/connect/tools) for arguments and return values.
 | Arbitrum | `42161` |
 | Avalanche | `43114` |
 | Sui | `sui_mainnet` |
+| Solana | `sol_mainnet` |
 
-A wallet is either an EVM wallet, covering every EVM chain above, or a Sui wallet. DeFi positions are also reported on other chains the Sentio portfolio API covers, such as Polygon.
+A wallet is an EVM wallet, covering every EVM chain above, a Sui wallet or a Solana wallet. DeFi positions are also reported on other chains the Sentio portfolio API covers, such as Polygon.
+
+On Solana, DeFi positions cover liquid staking tokens (JitoSOL, BNSOL, JupSOL and Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits, Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
+
+<Callout type="info">
+  Holding history — 24h / 7d token balance and DeFi position history — is not yet available for Solana wallets.
+</Callout>
 
 ## Pricing and limits
 

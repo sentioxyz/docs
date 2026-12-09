@@ -1,0 +1,16 @@
+---
+title: "Sentio Connect: Solana wallets and DeFi positions"
+---
+
+_December 9, 2026_
+
+[Sentio Connect](/connect) now supports Solana (chain id `sol_mainnet`).
+
+* **Solana wallets.** Track a Solana address (base58, case-sensitive) from the **Add wallet** dialog or with `add_wallet_address`, and stop tracking it with `remove_wallet_address`. As with other wallets, no chain argument is needed.
+* **Token balances.** `get_wallet_balances` reads Solana token balances. Solana tokens are identified by their mint address; SOL itself has none.
+* **Token prices.** `get_token_price` and `get_token_history_price` price Solana tokens by symbol.
+* **DeFi positions.** `get_defi_positions` reports Solana liquid staking tokens (JitoSOL, BNSOL, JupSOL, Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits, Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
+
+Holding history (`get_token_balance_history`, `get_defi_position_history` and the dashboard's history charts) is not yet available for Solana wallets. `call_rpc` remains EVM only.
+
+Supported chains are now Ethereum, Optimism, BNB Chain, Monad, Base, Arbitrum, Avalanche, Sui and Solana. See [Supported chains](/connect#supported-chains).
