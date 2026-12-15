@@ -47,8 +47,8 @@ How the USD value of one wallet token changed over the last 24 hours or 7 days.
 
 - **Arguments:** `address`, `chain`, `symbol`, `token` (see above), `range` — identify the holding from a `get_wallet_balances` row
 - **Returns:** `points`, each with `timestamp` and `valueUsd`, valued at the price **at that instant**
-- Ordinary tokens come back as hourly points from stored history and return quickly; `amount` and `priceUsd` are not reported for them.
-- A chain's native coin and its wrapped twin (ETH, WETH, …) are read by replaying the portfolio at each point on a coarser grid (every 2 hours for `24h`, every 12 hours for `7d`), with `amount` and `priceUsd` reported. This takes tens of seconds.
+- Ordinary tokens — and every token on Sui and Solana, SUI and SOL included — come back as hourly points from stored history and return quickly; `amount` and `priceUsd` are not reported for them.
+- On an EVM chain, the native coin and its wrapped twin (ETH, WETH, …) are read by replaying the portfolio at each point on a coarser grid (every 2 hours for `24h`, every 12 hours for `7d`), with `amount` and `priceUsd` reported. This takes tens of seconds.
 
 ### `get_portfolio_value`
 
@@ -132,7 +132,7 @@ Lending, staking, liquidity and reward positions across every chain the Sentio p
 
 **Capability:** DeFi positions · read-only
 
-How the size of one DeFi position changed over the last 24 hours or 7 days, valued at **today's** prices — so the curve shows deposits, withdrawals, accrued debt and rewards, not price moves.
+How the size of one DeFi position changed over the last 24 hours or 7 days. On EVM and Sui it is valued at **today's** prices, so the curve shows deposits, withdrawals, accrued debt and rewards, not price moves.
 
 - **Arguments:** `address`, `chain`, `protocol` (the position's `protocolId`), `label`, optional `group` (the position's id — labels can repeat within a protocol, such as one "Lending" row per market), `range`
 - One portfolio scan per point (every 2 hours for `24h`, every 12 hours for `7d`), so it takes tens of seconds and runs for one position at a time.
