@@ -47,7 +47,6 @@ How the USD value of one wallet token changed over the last 24 hours or 7 days.
 
 - **Arguments:** `address`, `chain`, `symbol`, `token` (see above), `range` — identify the holding from a `get_wallet_balances` row
 - **Returns:** `points`, each with `timestamp` and `valueUsd`, valued at the price **at that instant**
-- Not yet available for Solana wallets.
 - Ordinary tokens come back as hourly points from stored history and return quickly; `amount` and `priceUsd` are not reported for them.
 - A chain's native coin and its wrapped twin (ETH, WETH, …) are read by replaying the portfolio at each point on a coarser grid (every 2 hours for `24h`, every 12 hours for `7d`), with `amount` and `priceUsd` reported. This takes tens of seconds.
 
@@ -127,7 +126,7 @@ Lending, staking, liquidity and reward positions across every chain the Sentio p
 
 - **Arguments:** optional `address`. Omit it to get every tracked wallet in one call.
 - **Returns:** per-protocol totals (asset, debt and reward value) and individual positions, each with `protocolId`, `protocolName`, `chain`, `label`, `valueUsd` and its asset / debt / reward components.
-- On Solana: liquid staking tokens (JitoSOL, BNSOL, JupSOL, Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits, Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
+- On Solana: liquid staking tokens (JitoSOL, BNSOL, JupSOL, Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits and borrow vaults (not smart-collateral or smart-debt vaults), Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
 
 ### `get_defi_position_history`
 
@@ -137,7 +136,7 @@ How the size of one DeFi position changed over the last 24 hours or 7 days, valu
 
 - **Arguments:** `address`, `chain`, `protocol` (the position's `protocolId`), `label`, optional `group` (the position's id — labels can repeat within a protocol, such as one "Lending" row per market), `range`
 - One portfolio scan per point (every 2 hours for `24h`, every 12 hours for `7d`), so it takes tens of seconds and runs for one position at a time.
-- Not yet available for Solana wallets.
+- On Solana, positions are sampled hourly going forward only: points before the wallet's first DeFi sample come back unknown, not zero, and each point is valued at that hour's prices, so the curve moves with price as well as size.
 
 ## Blockchain RPC
 

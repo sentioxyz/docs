@@ -53,10 +53,10 @@ See the [Tools reference](/connect/tools) for arguments and return values.
 
 A wallet is an EVM wallet, covering every EVM chain above, a Sui wallet or a Solana wallet. DeFi positions are also reported on other chains the Sentio portfolio API covers, such as Polygon.
 
-On Solana, DeFi positions cover liquid staking tokens (JitoSOL, BNSOL, JupSOL and Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits, Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
+On Solana, DeFi positions cover liquid staking tokens (JitoSOL, BNSOL, JupSOL and Sanctum validator LSTs), JLP, Kamino Lend deposits and borrows (not multiply or leverage positions), Jupiter Lend Earn deposits and borrow vaults (not smart-collateral or smart-debt vaults), Orca Whirlpool positions, and Raydium (AMM v4 and CPMM) and PumpSwap LP tokens.
 
 <Callout type="info">
-  Holding history — 24h / 7d token balance and DeFi position history — is not yet available for Solana wallets.
+  Solana DeFi position history is sampled hourly going forward, with no backfill: it starts at the wallet's first DeFi sample, and each point is valued at that hour's prices.
 </Callout>
 
 ## Pricing and limits
