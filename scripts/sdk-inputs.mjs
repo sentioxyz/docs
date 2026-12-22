@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { API } from 'typescript/sync';
 
 const generatorDir = './scripts/sdk-docs';
 
@@ -30,12 +30,16 @@ export function generatorHash() {
  * files use never appears on an SDK page.
  */
 export function exportSourceFiles() {
-  const config = ts.parseJsonConfigFileContent(
-    ts.readConfigFile('tsconfig.json', ts.sys.readFile).config,
-    ts.sys,
-    '.',
-  );
-  const host = ts.createCompilerHost(config.options);
+  const api = new API();
+  try {
+    return collectSourceFiles(api);
+  } finally {
+    api.close();
+  }
+}
+
+function collectSourceFiles(api) {
+  const resolver = api.createModuleResolver(api.parseConfigFile('tsconfig.json').options);
   const entries = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'app'])
     .toString()
     .split('\n')
@@ -47,13 +51,13 @@ export function exportSourceFiles() {
     if (seen.has(file)) continue;
     seen.add(file);
     if (!/\.(m?[jt]sx?)$/.test(file)) continue;
-    const { importedFiles } = ts.preProcessFile(fs.readFileSync(file, 'utf8'), true, true);
-    for (const { fileName: spec } of importedFiles) {
+    using source = api.createSourceFileFromFile(file);
+    for (const { text: spec } of source.sourceFile.imports) {
       if (spec.endsWith('.css')) {
         if (spec.startsWith('.')) stack.push(path.resolve(path.dirname(file), spec));
         continue;
       }
-      const resolved = ts.resolveModuleName(spec, file, config.options, host).resolvedModule;
+      const resolved = resolver.resolveModuleName(spec, path.dirname(file)).resolvedModule;
       if (resolved && !resolved.isExternalLibraryImport && !resolved.resolvedFileName.includes('/node_modules/')) {
         stack.push(path.resolve(resolved.resolvedFileName));
       }
