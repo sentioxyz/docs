@@ -5,9 +5,9 @@
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API } from 'typescript/sync';
 
 const generatorDir = './scripts/sdk-docs';
 
@@ -30,6 +30,8 @@ export function generatorHash() {
  * files use never appears on an SDK page.
  */
 export function exportSourceFiles() {
+  // Loaded here because generate-sdk.mjs also runs without the site's dependencies (sdk-version.yml)
+  const { API } = createRequire(import.meta.url)('typescript/sync');
   const api = new API();
   try {
     return collectSourceFiles(api);
