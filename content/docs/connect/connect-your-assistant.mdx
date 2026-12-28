@@ -1,6 +1,6 @@
 ---
 title: "🤖 Connect your assistant"
-description: "Add Sentio Connect to Claude, ChatGPT, Codex, Grok, Cursor, VS Code or any MCP client"
+description: "Add Sentio Connect to Claude, ChatGPT, Codex, Gemini CLI, Grok Build, VS Code or any MCP client"
 ---
 
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
@@ -13,8 +13,10 @@ https://connect.sentio.xyz/v1/mcp
 
 You never paste an API key. The first time your assistant connects, it sends you to the Sentio Connect consent page, where you sign in (if you aren't already) and click **Allow connection**.
 
-<Tabs items={['Claude', 'ChatGPT', 'Codex', 'Grok', 'Cursor', 'VS Code', 'Other MCP clients']} updateAnchor>
+<Tabs items={['Claude', 'ChatGPT', 'Google', 'Grok Build', 'VS Code', 'Other']} updateAnchor>
 <Tab value="Claude" id="claude">
+
+<h3>Claude.ai</h3>
 
 Sentio Connect is listed in the official Claude plugin directory. It works in Claude on the web, Claude Desktop and the Claude mobile apps.
 
@@ -34,8 +36,22 @@ Sentio Connect is listed in the official Claude plugin directory. It works in Cl
 
 Claude renders token balances and DeFi positions as interactive cards. Click a row in a card to chart that holding's 24h or 7d history.
 
+<h3>Claude CLI</h3>
+
+Add the server to Claude Code from your terminal:
+
+```bash
+claude mcp add --transport http sentio https://connect.sentio.xyz/v1/mcp
+```
+
+Then run `/mcp` inside Claude Code and pick `sentio` to sign in. On the Sentio Connect consent page, click **Allow connection**.
+
+Claude Code doesn't render interactive cards; tool results appear as text.
+
 </Tab>
 <Tab value="ChatGPT" id="chatgpt">
+
+<h3>ChatGPT</h3>
 
 Sentio Connect is listed in the official ChatGPT plugin directory.
 
@@ -54,8 +70,7 @@ Sentio Connect is listed in the official ChatGPT plugin directory.
 
 Like Claude, ChatGPT shows token balances and DeFi positions as interactive cards.
 
-</Tab>
-<Tab value="Codex" id="codex">
+<h3>Codex</h3>
 
 Point Codex at the server and log in:
 
@@ -69,33 +84,42 @@ codex mcp login sentio
 Codex doesn't render interactive cards; tool results appear as text.
 
 </Tab>
-<Tab value="Grok" id="grok">
+<Tab value="Google" id="google">
 
-![Adding Sentio Connect as a custom connector in Grok](/assets/connect-grok.gif)
+<h3>Gemini CLI</h3>
 
-1. Go to [grok.com/connectors](https://grok.com/connectors), click **New Connector** and choose **Custom**.
-2. Enter a name (for example `Sentio Connect`) and the **Server URL** `https://connect.sentio.xyz/v1/mcp`, then click **Add Connector**.
-3. A Sentio Connect window opens. Click **Allow connection**.
-4. Grok discovers the Sentio tools automatically. Enable the connector in a conversation and ask a question about your wallets.
+Install the Sentio Connect extension from your terminal:
 
-On Grok Business and Enterprise, an admin may need to allow custom connectors first.
-
-</Tab>
-<Tab value="Cursor" id="cursor">
-
-[**Add to Cursor**](https://cursor.com/en/install-mcp?name=sentio&config=eyJ1cmwiOiJodHRwczovL2Nvbm5lY3Quc2VudGlvLnh5ei92MS9tY3AifQ%3D%3D) installs the server in one click. To add it by hand, put this in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
-
-```json
-{
-  "mcpServers": {
-    "sentio": {
-      "url": "https://connect.sentio.xyz/v1/mcp"
-    }
-  }
-}
+```bash
+gemini extensions install https://github.com/sentioxyz/sentio-connect
 ```
 
-Then open the MCP section of **Cursor Settings** and click the sign-in button next to `sentio`. On the Sentio Connect consent page, click **Allow connection**.
+Gemini CLI opens the Sentio Connect consent page when it first connects. Click **Allow connection**. To sign in again later, run `/mcp auth sentio`.
+
+<h3>Antigravity</h3>
+
+Install the Sentio Connect plugin from your terminal:
+
+```bash
+agy plugin install https://github.com/sentioxyz/sentio-connect
+```
+
+Then open **Customizations → Installed** in Antigravity and click **Authenticate** next to `sentio`. On the Sentio Connect consent page, click **Allow connection**.
+
+</Tab>
+<Tab value="Grok Build" id="grok-build">
+
+Add the server to Grok Build from your terminal:
+
+```bash
+grok mcp add --transport http sentio https://connect.sentio.xyz/v1/mcp
+```
+
+Grok Build opens your browser to sign in the first time a Sentio tool runs. On the Sentio Connect consent page, click **Allow connection**. In the CLI you can also run `/mcps` and press `i` on `sentio`.
+
+The [Sentio Connect page](https://www.sentio.xyz/connect#setup) has an **Add to Grok Build** button that installs the server in the Grok Build desktop app in one click.
+
+To use Sentio Connect in Grok on the web instead, see **Grok** under the Other tab.
 
 </Tab>
 <Tab value="VS Code" id="vs-code">
@@ -116,15 +140,46 @@ Then open the MCP section of **Cursor Settings** and click the sign-in button ne
 When you start the server, VS Code asks to sign in. On the Sentio Connect consent page, click **Allow connection**. The Sentio tools are then available in Copilot Chat's agent mode.
 
 </Tab>
-<Tab value="Other MCP clients" id="other-mcp-clients">
+<Tab value="Other" id="other">
 
-Configure a remote MCP server with:
+Cursor, Windsurf, Cline, Grok, n8n and any other MCP client that takes a remote server URL can use Sentio Connect. Configure a remote MCP server with:
 
 | Setting | Value |
 | --- | --- |
 | Transport | Streamable HTTP |
 | URL | `https://connect.sentio.xyz/v1/mcp` |
 | Authentication | OAuth 2.1 (discovery + dynamic client registration + PKCE) |
+
+Most clients read it from a JSON config:
+
+```json
+{
+  "mcpServers": {
+    "sentio": {
+      "url": "https://connect.sentio.xyz/v1/mcp"
+    }
+  }
+}
+```
+
+<h3>Cursor</h3>
+
+[**Add to Cursor**](https://cursor.com/en/install-mcp?name=sentio&config=eyJ1cmwiOiJodHRwczovL2Nvbm5lY3Quc2VudGlvLnh5ei92MS9tY3AifQ%3D%3D) installs the server in one click. To add it by hand, put the JSON config above in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project).
+
+Then open the MCP section of **Cursor Settings** and click the sign-in button next to `sentio`. On the Sentio Connect consent page, click **Allow connection**.
+
+<h3>Grok</h3>
+
+![Adding Sentio Connect as a custom connector in Grok](/assets/connect-grok.gif)
+
+1. Go to [grok.com/connectors](https://grok.com/connectors), click **New Connector** and choose **Custom**.
+2. Enter a name (for example `Sentio Connect`) and the **Server URL** `https://connect.sentio.xyz/v1/mcp`, then click **Add Connector**.
+3. A Sentio Connect window opens. Click **Allow connection**.
+4. Grok discovers the Sentio tools automatically. Enable the connector in a conversation and ask a question about your wallets.
+
+On Grok Business and Enterprise, an admin may need to allow custom connectors first.
+
+<h3>Clients without remote server support</h3>
 
 Clients that only support local (stdio) servers can bridge with [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
 
